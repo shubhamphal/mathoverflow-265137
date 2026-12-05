@@ -2734,7 +2734,7 @@ private theorem aut_freeGrp2_eq_closure :
             exact (congrArg nielsenS.hom (mul_inv_cancel_right _ _)).trans hS0 |>.symm)
       rw [he]; exact mul_mem (mul_mem hS h0) hS
     have htop : H.comap f2Inn = ⊤ := eq_top_iff.mpr fun p _ =>
-      FreeGroup.induction_on (C := fun x => x ∈ H.comap f2Inn) p (one_mem _)
+      FreeGroup.induction_on (motive := fun x => x ∈ H.comap f2Inn) p (one_mem _)
         (fun i => by fin_cases i <;> [exact h0; exact h1])
         (fun _ hx => inv_mem hx) (fun _ _ => mul_mem)
     exact fun p => show p ∈ H.comap f2Inn by rw [htop]; trivial
@@ -8023,7 +8023,7 @@ private theorem not_isSubnormalOfDefect_of_simple {G Q : Type*} [Group G] [Group
       have hfm' : f m = g.1 := hfm
       change g.1 * n.1 * g.1⁻¹ ∈ H.map f; rw [← hfh', ← hfm']
       exact ⟨m * h * m⁻¹, hconj, by simp⟩⟩
-    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal N hN_norm with hbot | htop
+    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal N with hbot | htop
     · rcases hex with ⟨s, hsS, hs1, hsH⟩
       have hmem : (⟨s, hsS⟩ : S) ∈ (⊥ : Subgroup S) := hbot ▸ hsH
       exact hs1 (congrArg Subtype.val hmem)
