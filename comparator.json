@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow265137.freeGrp2Eta_injective",
+    "Mathoverflow265137.isTopologicalGroup_aut",
+    "Mathoverflow265137.t2_and_totallyDisconnected_aut",
+    "Mathoverflow265137.mem_nielsenSubgroup_iff",
+    "Mathoverflow265137.compactSpace_aut_and_existsUnique_asadaHom",
+    "Mathoverflow265137.iautSubgroup_normal",
+    "Mathoverflow265137.iautSubgroup_characterizations",
+    "Mathoverflow265137.innSubgroup_le_nielsenIAutSubgroup",
+    "Mathoverflow265137.existsUnique_basisScalingAut",
+    "Mathoverflow265137.mulAut_alt5_equiv_perm5",
+    "Mathoverflow265137.card_a5_generating_pairs",
+    "Mathoverflow265137.exists_a5CoverEquiv",
+    "Mathoverflow265137.card_and_higman_partition_a5Cover",
+    "Mathoverflow265137.isOpen_ker_and_inn_le_ker_coverMonodromy",
+    "Mathoverflow265137.blockStabilizer_and_evenBlockSubgroup_structure",
+    "Mathoverflow265137.nielsenSubgroup_monodromy",
+    "Mathoverflow265137.nielsenIAutSubgroup_monodromy_and_inn_index",
+    "Mathoverflow265137.exists_profiniteUnit_mod_five",
+    "Mathoverflow265137.basisScaling_mod_five_dichotomy",
+    "Mathoverflow265137.mathoverflow_265137",
+    "Mathoverflow265137.full_monodromy_non_subnormality_and_index_bounds",
+    "Mathoverflow265137.puncturePreserving_monodromy_contrast"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Normality of the Nielsen IA-Automorphisms of a Profinite Free Group of Rank 2 (MathOverflow 265137)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution of MathOverflow question
+    265137 ("Do the \"Nielsen\" IA-automorphisms of a profinite free group
+    $\widehat{F}$ of rank 2 form a normal subgroup of $\mathrm{Aut}(\widehat{F})$?",
+    posed by Will Chen on March 20, 2017), together with the companion AMS LaTeX
+    paper in paper/mathoverflow_265137.tex. For the discrete rank-2 free group F
+    and its profinite completion F^, we equip Aut(F^) with the profinite
+    congruence topology, prove compactness and the unique continuous Asada
+    extension Aut(F)^ -> Aut(F^) onto the closed Nielsen subgroup N = cl(Aut(F)),
+    characterize IAut(F^) = ker(Aut(F^) -> Aut(Z^^2)), and prove that the
+    Nielsen IA-automorphism subgroup K = IAut(F^) cap N is not normal -- nor
+    subnormal of any finite defect -- in either IAut(F^) or Aut(F^) (with the
+    same failure for N in Aut(F^) and for all three outer images in IOut(F^) and
+    Out(F^)). Via the left monodromy representation rho : Aut(F^) -> Sym(C) on
+    the 19 = 9 + 10 open normal A_5-covers partitioned by the Higman commutator
+    order (3 or 5), a self-contained SL_2(Z/MZ) 2-rank obstruction, Goursat's
+    lemma, and profinite compactness, we prove rho(N) = S_9 x S_10,
+    rho(K) = A_9 x A_10 ([K : Inn(F^)] >= 329204736000), rho(Aut(F^)) = S_19,
+    and rho(<<K>>_{IAut(F^)}) = rho(<<K>>_{Aut(F^)}) = A_19, establish the sharp
+    mod-5 dichotomy for single-basis scaling sigma_u (giving normalizer indices
+    >= 92378 and normal-closure indices >= 184756), and prove the positive
+    puncture-preserving contrast.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E18", "20E05", "20E36", "20F28"]
+
+sources:
+  - title: "Non-Normality of the Nielsen IA-Automorphisms of a Profinite Free Group of Rank 2"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_265137.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 265137 and complete A_5-cover monodromy analysis on the profinite rank-2 free group F^, determining rho(N) = S_9 x S_10, rho(K) = A_9 x A_10, rho(Aut(F^)) = S_19, and rho(<<K>>_{IAut(F^)}) = A_19, establishing the sharp mod-5 basis-scaling dichotomy, non-subnormality of all six inner/outer inclusions, explicit normalizer and normal-closure index bounds 92378 and 184756, and the puncture-preserving contrast; all twenty-two main theorems are proved completely in Mathoverflow265137.lean."
+  - title: 'Do the "Nielsen" IA-automorphisms of a profinite free group $\widehat{F}$ of rank 2 form a normal subgroup of $\mathrm{Aut}(\widehat{F})$?'
+    authors:
+      - "Will Chen"
+    type: "web"
+    location: "https://mathoverflow.net/questions/265137"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on March 20, 2017, asking whether the intersection IAut(F^) cap Aut(F)^ of the IA-automorphisms and the profinite Nielsen automorphisms of a profinite free group F^ of rank 2 is normal in Aut(F^)."
+  - title: "The faithfulness of the monodromy representations associated with certain families of algebraic curves"
+    authors:
+      - "Mamoru Asada"
+    type: "paper"
+    location: "https://doi.org/10.1016/S0022-4049(00)00056-6"
+    relationship: "background"
+    note: "Establishes injectivity of the canonical continuous homomorphism Aut(F)^ -> Aut(F^) in rank 2 (J. Pure Appl. Algebra 159 (2001), no. 2-3, 123-147), cited in the formulation of MathOverflow question 265137."
+  - title: "Finite quotients of the automorphism group of a free group"
+    authors:
+      - "Robert Gilman"
+    type: "paper"
+    location: "https://doi.org/10.4153/CJM-1977-056-3"
+    relationship: "background"
+    note: "Studies actions of automorphism groups of free groups on T-systems of generating tuples of finite simple groups including A_5 (Canad. J. Math. 29 (1977), no. 3, 541-551)."
+  - title: "Normal automorphisms of free groups"
+    authors:
+      - "Alexander Lubotzky"
+    type: "paper"
+    location: "https://doi.org/10.1016/0021-8693(80)90086-1"
+    relationship: "background"
+    note: "Proves that normal automorphisms of free and profinite free groups preserving all open normal subgroups are inner (J. Algebra 63 (1980), no. 2, 494-498)."
+  - title: "Die Isomorphismengruppe der freien Gruppen"
+    authors:
+      - "Jakob Nielsen"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01556078"
+    relationship: "background"
+    note: "Establishes finite generation of Aut(F) and IAut(F) = Inn(F) in rank 2 (Math. Ann. 91 (1924), no. 3-4, 169-209)."
+  - title: "Profinite Groups"
+    authors:
+      - "Luis Ribes"
+      - "Pavel Zalesskii"
+    type: "book"
+    location: "https://doi.org/10.1007/978-3-642-01642-4"
+    relationship: "background"
+    note: "Standard reference for profinite completions, profinite free groups, and the congruence topology on automorphism groups of profinite groups (2nd ed., Springer, 2010)."
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  build_system: "lake"
+  dependencies:
+    - name: "mathlib"
+      version: "v4.35.0-rc2"
+
+declarations:
+  main:
+    - "Mathoverflow265137.freeGrp2Eta_injective"
+    - "Mathoverflow265137.isTopologicalGroup_aut"
+    - "Mathoverflow265137.t2_and_totallyDisconnected_aut"
+    - "Mathoverflow265137.mem_nielsenSubgroup_iff"
+    - "Mathoverflow265137.compactSpace_aut_and_existsUnique_asadaHom"
+    - "Mathoverflow265137.iautSubgroup_normal"
+    - "Mathoverflow265137.iautSubgroup_characterizations"
+    - "Mathoverflow265137.innSubgroup_le_nielsenIAutSubgroup"
+    - "Mathoverflow265137.existsUnique_basisScalingAut"
+    - "Mathoverflow265137.mulAut_alt5_equiv_perm5"
+    - "Mathoverflow265137.card_a5_generating_pairs"
+    - "Mathoverflow265137.exists_a5CoverEquiv"
+    - "Mathoverflow265137.card_and_higman_partition_a5Cover"
+    - "Mathoverflow265137.isOpen_ker_and_inn_le_ker_coverMonodromy"
+    - "Mathoverflow265137.blockStabilizer_and_evenBlockSubgroup_structure"
+    - "Mathoverflow265137.nielsenSubgroup_monodromy"
+    - "Mathoverflow265137.nielsenIAutSubgroup_monodromy_and_inn_index"
+    - "Mathoverflow265137.exists_profiniteUnit_mod_five"
+    - "Mathoverflow265137.basisScaling_mod_five_dichotomy"
+    - "Mathoverflow265137.mathoverflow_265137"
+    - "Mathoverflow265137.full_monodromy_non_subnormality_and_index_bounds"
+    - "Mathoverflow265137.puncturePreserving_monodromy_contrast"
+  definitions:
+    - "Mathoverflow265137.FreeGrp2"
+    - "Mathoverflow265137.FreeGrp2Hat"
+    - "Mathoverflow265137.freeGrp2Eta"
+    - "Mathoverflow265137.toProfiniteAut"
+    - "Mathoverflow265137.nielsenSubgroup"
+    - "Mathoverflow265137.AutFreeGrp2Hat"
+    - "Mathoverflow265137.autFreeGrp2Eta"
+    - "Mathoverflow265137.ZHat2"
+    - "Mathoverflow265137.abelHom"
+    - "Mathoverflow265137.iautSubgroup"
+    - "Mathoverflow265137.nielsenIAutSubgroup"
+    - "Mathoverflow265137.innerAutHom"
+    - "Mathoverflow265137.innSubgroup"
+    - "Mathoverflow265137.OutFreeGrp2Hat"
+    - "Mathoverflow265137.ioutSubgroup"
+    - "Mathoverflow265137.nielsenOutSubgroup"
+    - "Mathoverflow265137.nielsenIOutSubgroup"
+    - "Mathoverflow265137.Alt5"
+    - "Mathoverflow265137.IsA5Cover"
+    - "Mathoverflow265137.A5Cover"
+    - "Mathoverflow265137.basicComm"
+    - "Mathoverflow265137.IsOrderThreeCover"
+    - "Mathoverflow265137.IsOrderFiveCover"
+    - "Mathoverflow265137.comapOpenNormal"
+    - "Mathoverflow265137.quotientComapMulEquiv"
+    - "Mathoverflow265137.coverMonodromy"
+    - "Mathoverflow265137.blockStabilizer"
+    - "Mathoverflow265137.restrictOrderThree"
+    - "Mathoverflow265137.restrictNotOrderThree"
+    - "Mathoverflow265137.evenBlockSubgroup"
+    - "Mathoverflow265137.IsProfiniteUnit"
+    - "Mathoverflow265137.IsPuncturePreserving"
+    - "Mathoverflow265137.IsSubnormalOfDefect"
+    - "Mathoverflow265137.basisScalingAut"
+    - "Mathoverflow265137.a5CoverFintype"
+
+status:
+  completeness: "complete"
+  scope: >-
+    Complete formalization in Mathoverflow265137.lean without sorry, custom
+    axioms, decide tactic, native_decide, or heartbeat overrides of all
+    twenty-two main theorems and all thirty-five public profinite-group,
+    congruence-topology, A_5-cover, monodromy, basis-scaling, subnormality, and
+    puncture-preserving definitions, relying only on seven standard Mathlib
+    modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 265137 (Will Chen, March 2017); formalized completely from free groups, profinite completions, alternating-group simplicity, Sylow subgroups, and congruence topology without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all twenty-two exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 265137, independent Python verification of all 2280 generating pairs of A_5, the 19 = 9 + 10 S_5-orbits and order quadruples, exact Nielsen and basis-scaling permutations in S_19, 3-cycle generation of A_9 x A_10 and A_19, and index constants 329204736000, 92378, and 184756, and programmatic alignment audit against paper/mathoverflow_265137.tex."
+
+alignment:
+  namespace: "Mathoverflow265137"
+  statements:
+    - source: "Proposition 2.1 (paper/mathoverflow_265137.tex); injectivity of the profinite completion embedding F -> F^"
+      lean: "Mathoverflow265137.freeGrp2Eta_injective"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves residual finiteness of the rank-2 free group F and injectivity of freeGrp2Eta : F -> F^."
+    - source: "Proposition 2.2(1) (paper/mathoverflow_265137.tex); topological group structure on Aut(P)"
+      lean: "Mathoverflow265137.isTopologicalGroup_aut"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves Aut(P) equipped with the profinite congruence topology is a topological group for every profinite group P."
+    - source: "Proposition 2.2(1) (paper/mathoverflow_265137.tex); Hausdorff and totally disconnected congruence topology on Aut(P)"
+      lean: "Mathoverflow265137.t2_and_totallyDisconnected_aut"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves Aut(P) is T2 and totally disconnected under the congruence topology."
+    - source: "Proposition 2.2(2) (paper/mathoverflow_265137.tex); closure and finite-quotient characterization of the Nielsen subgroup N"
+      lean: "Mathoverflow265137.mem_nielsenSubgroup_iff"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves N = cl(im(Aut(F) -> Aut(F^))) is closed and characterizes membership by pointwise agreement with discrete automorphisms on all open normal quotients."
+    - source: "Proposition 2.3 (paper/mathoverflow_265137.tex); compactness of Aut(F^) and unique continuous Asada extension"
+      lean: "Mathoverflow265137.compactSpace_aut_and_existsUnique_asadaHom"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves Aut(F^) is compact and admits a unique continuous group homomorphism Aut(F)^ -> Aut(F^) extending toProfiniteAut with exact image N."
+    - source: "Proposition 2.4 (paper/mathoverflow_265137.tex); normality and closedness of IAut(F^)"
+      lean: "Mathoverflow265137.iautSubgroup_normal"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves IAut(F^) is a normal (and closed) subgroup of Aut(F^)."
+    - source: "Proposition 2.4(1)-(2) (paper/mathoverflow_265137.tex); kernel and topological-commutator characterizations of IAut(F^)"
+      lean: "Mathoverflow265137.iautSubgroup_characterizations"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves IAut(F^) = ker(Aut(F^) -> Aut(Z^^2)) and phi in IAut(F^) iff phi(x)^(-1) x in cl([F^, F^]) for all x."
+    - source: "Proposition 2.5 (paper/mathoverflow_265137.tex); inclusion Inn(F^) <= K"
+      lean: "Mathoverflow265137.innSubgroup_le_nielsenIAutSubgroup"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves every inner automorphism of F^ lies in the Nielsen IA-automorphism subgroup K = IAut(F^) cap N."
+    - source: "Proposition 2.6 (paper/mathoverflow_265137.tex); existence and uniqueness of single-basis scaling automorphisms sigma_u"
+      lean: "Mathoverflow265137.existsUnique_basisScalingAut"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Constructs for every profinite unit u the unique continuous automorphism sigma_u scaling x_0 by u and fixing x_1 on all open normal quotients."
+    - source: "Proposition 4.1 (paper/mathoverflow_265137.tex); isomorphism Aut(A_5) = S_5"
+      lean: "Mathoverflow265137.mulAut_alt5_equiv_perm5"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Establishes the explicit group isomorphism MulAut(alternatingGroup (Fin 5)) = Perm (Fin 5) of order 120."
+    - source: "Proposition 4.2 (paper/mathoverflow_265137.tex); exact count |Gen(A_5)| = 2280"
+      lean: "Mathoverflow265137.card_a5_generating_pairs"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves without external maximal-subgroup tables that A_5 has exactly 2280 ordered generating pairs."
+    - source: "Proposition 4.3 (paper/mathoverflow_265137.tex); explicit 19-element parametrization of open normal A_5-covers"
+      lean: "Mathoverflow265137.exists_a5CoverEquiv"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Establishes a bijection between Fin 19 and the set C of open normal A_5-covers matching the 9 + 10 Higman partition."
+    - source: "Theorem 1.2(1) and Proposition 4.3 (paper/mathoverflow_265137.tex); |C| = 19 and Higman partition 9 + 10"
+      lean: "Mathoverflow265137.card_and_higman_partition_a5Cover"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves |C| = 19, |C_3| = 9, |C_5| = 10, and C = C_3 sqcup C_5 by commutator order 3 versus 5."
+    - source: "Theorem 1.2(1) and Proposition 5.1 (paper/mathoverflow_265137.tex); openness of ker(rho) and Inn(F^) <= ker(rho)"
+      lean: "Mathoverflow265137.isOpen_ker_and_inn_le_ker_coverMonodromy"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves ker(rho) is open in Aut(F^) and contains all inner automorphisms."
+    - source: "Theorem 1.2(2) and Proposition 5.2 (paper/mathoverflow_265137.tex); structure of B = S_9 x S_10 and E = A_9 x A_10"
+      lean: "Mathoverflow265137.blockStabilizer_and_evenBlockSubgroup_structure"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves B = S_9 x S_10, E = A_9 x A_10, |E| = 329204736000, E normal in B, and [B : E] = 4."
+    - source: "Theorem 1.2(3) and Theorem 5.6 (paper/mathoverflow_265137.tex); exact Nielsen monodromy rho(N) = S_9 x S_10"
+      lean: "Mathoverflow265137.nielsenSubgroup_monodromy"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves the monodromy image of the profinite Nielsen subgroup N equals the full block stabilizer B = S_9 x S_10."
+    - source: "Theorem 1.2(3) and Theorem 6.4 (paper/mathoverflow_265137.tex); exact Nielsen IA monodromy rho(K) = A_9 x A_10 and index over Inn(F^)"
+      lean: "Mathoverflow265137.nielsenIAutSubgroup_monodromy_and_inn_index"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves rho(K) = E = A_9 x A_10 via the SL_2(Z/MZ) 2-rank obstruction, Goursat's lemma, compactness, and mod-4 sign characters, with [K : Inn(F^)] >= 329204736000."
+    - source: "Theorem 1.2(4) and Proposition 2.7 (paper/mathoverflow_265137.tex); lifting units of (Z/5Z)^x to profinite units"
+      lean: "Mathoverflow265137.exists_profiniteUnit_mod_five"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Lifts every residue a in {1, 2, 3, 4} to a coherent profinite unit u with u(5) mod 5 = a."
+    - source: "Theorem 1.2(4) and Theorem 7.2 (paper/mathoverflow_265137.tex); sharp mod-5 and mod-30 dichotomy for basis scaling"
+      lean: "Mathoverflow265137.basisScaling_mod_five_dichotomy"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves rho(sigma_u) normalizes E iff u = 1, 4 (mod 5), lies in E iff u = 1, 19 (mod 30), and for u = 2, 3 (mod 5) yields (4, 5) block splitting and phi in K with sigma_u phi sigma_u^(-1) in IAut(F^) \\ N."
+    - source: "Theorem 1.1 (paper/mathoverflow_265137.tex); negative resolution of MathOverflow question 265137"
+      lean: "Mathoverflow265137.mathoverflow_265137"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves unconditionally that the Nielsen IA-automorphism subgroup IAut(F^) cap N is not a normal subgroup of Aut(F^)."
+    - source: "Theorem 1.2(2),(5)-(6), Lemma 7.1, Theorem 8.1, and Corollary 8.3 (paper/mathoverflow_265137.tex); full S_19/A_19 monodromy, non-subnormality, and index bounds"
+      lean: "Mathoverflow265137.full_monodromy_non_subnormality_and_index_bounds"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves N_{Sym(C)}(E) = B, rho(Aut(F^)) = S_19, rho(<<K>>_{IAut(F^)}) = rho(<<K>>_{Aut(F^)}) = A_19, non-normality and all-defect non-subnormality of all six inner/outer inclusions, and explicit index bounds 92378 and 184756."
+    - source: "Theorem 1.3 (paper/mathoverflow_265137.tex); puncture-preserving monodromy contrast"
+      lean: "Mathoverflow265137.puncturePreserving_monodromy_contrast"
+      module: "Mathoverflow265137"
+      status: "proved"
+      note: "Proves every puncture-preserving automorphism stabilizes C_3 and normalizes E, encompassing all discrete Nielsen and inner automorphisms while excluding sigma_u for u = 2, 3 (mod 5)."
